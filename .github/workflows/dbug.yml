@@ -50,7 +50,7 @@ jobs:
             | sudo tar -xz -C /usr/local/bin --strip-components=1 "apko_${APKO_VERSION}_linux_amd64/apko"
 
       - name: Install melange
-        uses: chainguard-dev/actions/setup-melange@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+        uses: chainguard-dev/actions/setup-melange@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
 
       - name: Generate melange signing key
         run: melange keygen oci/dbug/melange.rsa
@@ -182,7 +182,7 @@ jobs:
           done
 
       - name: Update Docker Hub description
-        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
+        uses: peter-evans/dockerhub-description@19aa72802ae6730a0c3106ae5a7927a91d2177d4 # v5.0.1
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -240,7 +240,7 @@ jobs:
           cp sbom/sbom-x86_64.spdx.json osv-in/
       - name: OSV-Scanner
         continue-on-error: true   # report-only; never fail the build
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         with:
           scan-args: |-
             scan
